@@ -1,0 +1,15 @@
+# .NET build outputs
+**/bin/
+**/obj/
+out/
+
+# IDE and OS files
+.vs/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Runtime account-request data and encryption keys
+secret.key
+requests.json

@@ -1,0 +1,15 @@
+{
+  "category": "Administration",
+  "changelog": "1.3.0.0 - Users can request a password change and choose their own new password; the profile page replaces the built-in password form with this request, and administrators approve it from the Password help panel, where the password can be shown and copied for their records. Handled requests are deleted automatically after 7 days (configurable). 1.2.0.0 - The Forgot Password button now opens a password help form that creates a reviewable request for administrators. 1.1.2.0 - Improves the request form and admin page on phones: no clipped heading on small screens, 16px fields to avoid iOS zoom, and a compact admin table that keeps actions visible. 1.1.1.0 - Adds the Account Requests page to the dashboard Plugins menu and fixes the login-button injection touching JavaScript chunks. 1.1.0.0 - Adds a Request an account button to the Jellyfin sign-in screen. 1.0.0.0 - Initial release: public account request form, admin approval with visible credentials.",
+  "description": "Lets people request an account with their own username and password, and request a password change with a new password they choose. An administrator approves each request.",
+  "guid": "b7f3c2a1-9d4e-4f6a-8b2c-1e5d7a9c3f40",
+  "name": "Account Requests",
+  "overview": "Self-service account requests for Jellyfin with administrator approval.",
+  "owner": "farru",
+  "targetAbi": "12.4.0.0",
+  "timestamp": "2026-12-14T00:00:00.0000000Z",
+  "version": "1.3.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "assemblies": []
+}

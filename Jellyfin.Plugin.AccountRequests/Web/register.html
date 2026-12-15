@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request an account</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f2f3f6;
+    --card: #ffffff;
+    --text: #17191c;
+    --muted: #68707c;
+    --border: #d9dde3;
+    --field: #fbfbfd;
+    --accent: #7a35b5;
+    --accent-2: #009fdd;
+    --ok: #197a3c;
+    --ok-bg: #e6f6ea;
+    --err: #b42318;
+    --err-bg: #fdeceb;
+    --warn: #8a5a00;
+    --warn-bg: #fdf3e0;
+    --shadow: 0 18px 50px rgba(20, 22, 30, .14);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101216;
+      --card: #1b1e24;
+      --text: #e9ebef;
+      --muted: #9aa1ac;
+      --border: #30343c;
+      --field: #15171c;
+      --accent: #b98ae0;
+      --accent-2: #46c2ee;
+      --ok: #6ee7a0;
+      --ok-bg: #123021;
+      --err: #fca5a0;
+      --err-bg: #3a1714;
+      --warn: #f3c46d;
+      --warn-bg: #35280f;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .5);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 500px at 12% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(800px 500px at 100% 110%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .card {
+    width: 100%;
+    max-width: 460px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 32px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .mark {
+    width: 46px; height: 46px; flex: 0 0 46px;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, var(--accent), var(--accent-2));
+    color: #fff; font-size: 22px;
+    box-shadow: 0 8px 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  }
+  h1 { font-size: 22px; line-height: 1.2; margin: 0; letter-spacing: -.02em; }
+  .server { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+  .welcome { font-size: 14px; line-height: 1.55; color: var(--muted); margin: 0 0 22px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+  .field { margin-bottom: 16px; }
+  input, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--field);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  }
+  textarea { resize: vertical; min-height: 74px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  button {
+    width: 100%;
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent-2)));
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: transform .1s, opacity .15s;
+  }
+  button:hover { opacity: .94; }
+  button:active { transform: translateY(1px); }
+  button:disabled { opacity: .55; cursor: default; }
+  .msg { margin: 12px 0 0; font-size: 13px; line-height: 1.45; min-height: 18px; }
+  .msg.error { color: var(--err); }
+  .foot { margin: 22px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+  .foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .foot a:hover { text-decoration: underline; }
+  .status { text-align: center; padding: 8px 0 2px; }
+  .status .icon {
+    width: 62px; height: 62px; margin: 0 auto 14px;
+    border-radius: 50%; display: grid; place-items: center;
+    font-size: 28px; background: var(--warn-bg); color: var(--warn);
+  }
+  .status.approved .icon { background: var(--ok-bg); color: var(--ok); }
+  .status.rejected .icon { background: var(--err-bg); color: var(--err); }
+  .status h2 { margin: 0 0 8px; font-size: 19px; }
+  .status p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+  .status .actions { margin-top: 18px; display: flex; gap: 10px; }
+  .status .actions a, .status .actions button {
+    flex: 1; text-align: center; text-decoration: none;
+    font-size: 14px; font-weight: 600; padding: 10px 12px; border-radius: 10px;
+  }
+  .status .actions a { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .status .actions button { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .dots::after { content: ""; animation: dots 1.4s steps(4, end) infinite; }
+  @keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+  @media (max-width: 480px) {
+    body { padding: 14px; }
+    .card { padding: 22px 18px; border-radius: 16px; }
+    h1 { font-size: 20px; }
+    .welcome { margin-bottom: 18px; }
+    /* 16px keeps iOS Safari from zooming when a field gets focus. */
+    input, textarea { font-size: 16px; }
+    .status .actions { flex-direction: column; }
+  }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">&#9654;</div>
+    <div>
+      <h1 id="title">Request an account</h1>
+      <p class="server" id="serverName"></p>
+    </div>
+  </div>
+
+  <p class="welcome" id="welcome">Loading&hellip;</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" maxlength="32" required
+             autocapitalize="none" spellcheck="false" placeholder="e.g. alex">
+      <p class="hint">3&ndash;32 characters: letters, numbers, dots, dashes or underscores.</p>
+    </div>
+
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required>
+      <p class="hint" id="hint">Choose a password only you know.</p>
+    </div>
+
+    <div class="field">
+      <label for="confirm">Confirm password</label>
+      <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+    </div>
+
+    <div class="field">
+      <label for="note">Note for the admin <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+      <textarea id="note" name="note" maxlength="500" placeholder="Who are you? Anything the admin should know?"></textarea>
+    </div>
+
+    <input id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <button id="submit" type="submit">Request account</button>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </form>
+
+  <section id="statusPanel" class="status" hidden aria-live="polite">
+    <div class="icon" id="statusIcon">&hellip;</div>
+    <h2 id="statusTitle">Waiting for review</h2>
+    <p id="statusText">Your request is waiting for an administrator.</p>
+    <div class="actions">
+      <a id="signIn" href="/web/" hidden>Sign in</a>
+      <button id="newRequest" type="button">Submit another request</button>
+    </div>
+  </section>
+
+  <p class="foot">Already have an account? <a href="/web/">Sign in</a></p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("form");
+  var msg = $("msg");
+  var statusPanel = $("statusPanel");
+  var pollTimer = null;
+  var minLength = 8;
+  var storageKey = "acctreq.pending";
+
+  function setMsg(text, isError) {
+    msg.textContent = text || "";
+    msg.className = "msg" + (isError ? " error" : "");
+  }
+
+  function loadConfig() {
+    var requests = [
+      fetch("/AccountRequests/api/config", { cache: "no-store" }).then(function (r) { return r.json(); }),
+      fetch("/System/Info/Public", { cache: "no-store" }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+    ];
+    return Promise.all(requests).then(function (out) {
+      var cfg = out[0] || {};
+      var info = out[1] || {};
+      minLength = Math.max(6, cfg.minPasswordLength || 8);
+      $("welcome").textContent = cfg.welcomeMessage || "";
+      $("password").minLength = minLength;
+      $("hint").textContent = "At least " + minLength + " characters. Choose something only you know.";
+      if (info.ServerName) {
+        $("serverName").textContent = info.ServerName;
+        document.title = "Request an account \u00b7 " + info.ServerName;
+      }
+      if (cfg.registrationOpen === false) {
+        form.hidden = true;
+        setMsg("Registration is currently closed. Please check back later.", true);
+      }
+    }).catch(function () {
+      $("welcome").textContent = "";
+    });
+  }
+
+  function formatDate(value) {
+    if (!value) { return ""; }
+    var d = new Date(value);
+    return isNaN(d.getTime()) ? "" : d.toLocaleString();
+  }
+
+  function showStatus(id) {
+    form.hidden = true;
+    statusPanel.hidden = false;
+    statusPanel.className = "status";
+
+    function check() {
+      fetch("/AccountRequests/api/status/" + encodeURIComponent(id), { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) { throw new Error("not found"); }
+          return r.json();
+        })
+        .then(function (d) {
+          var status = (d.status || "pending").toLowerCase();
+          statusPanel.className = "status " + status;
+          $("statusIcon").textContent = status === "approved" ? "\u2713" : status === "rejected" ? "\u2715" : "\u2026";
+          $("statusTitle").textContent =
+            status === "approved" ? "Approved" :
+            status === "rejected" ? "Not approved" :
+            "Waiting for review";
+          $("statusText").textContent = d.message || "";
+          $("signIn").hidden = status !== "approved";
+          $("newRequest").hidden = status === "pending";
+          if (status !== "pending") {
+            if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+            try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
+          }
+        })
+        .catch(function () { /* keep the last state; retry next tick */ });
+    }
+
+    check();
+    if (pollTimer) { clearInterval(pollTimer); }
+    pollTimer = setInterval(check, 4000);
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    setMsg("");
+
+    var username = $("username").value.trim();
+    var password = $("password").value;
+    var confirm = $("confirm").value;
+
+    if (!username) { setMsg("Please choose a username.", true); return; }
+    if (password.length < minLength) {
+      setMsg("Password must be at least " + minLength + " characters.", true);
+      return;
+    }
+    if (password !== confirm) { setMsg("Passwords do not match.", true); return; }
+
+    var button = $("submit");
+    button.disabled = true;
+    button.textContent = "Submitting\u2026";
+
+    fetch("/AccountRequests/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        username: username,
+        password: password,
+        note: $("note").value,
+        website: $("website").value
+      })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok || !d.ok) { throw new Error(d.message || "Something went wrong. Please try again."); }
+        return d;
+      });
+    }).then(function (d) {
+      if (!d.id || /^0{8}-/.test(d.id)) {
+        setMsg(d.message || "Your request was submitted.");
+        form.reset();
+        return;
+      }
+      try { localStorage.setItem(storageKey, d.id); } catch (e) { /* ignore */ }
+      showStatus(d.id);
+    }).catch(function (err) {
+      setMsg(err.message || "Could not reach the server.", true);
+    }).finally(function () {
+      button.disabled = false;
+      button.textContent = "Request account";
+    });
+  });
+
+  $("newRequest").addEventListener("click", function () {
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+    try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
+    statusPanel.hidden = true;
+    form.hidden = false;
+    form.reset();
+    setMsg("");
+    $("username").focus();
+  });
+
+  var saved = null;
+  try { saved = localStorage.getItem(storageKey); } catch (e) { /* ignore */ }
+  loadConfig().then(function () {
+    if (saved) { showStatus(saved); }
+    else { $("username").focus(); }
+  });
+})();
+</script>
+</body>
+</html>

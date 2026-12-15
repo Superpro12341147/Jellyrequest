@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account Requests</title>
+<style>
+  #accountRequestsConfigPage .ar-open { display: inline-block; margin-top: 1em; }
+</style>
+</head>
+<body>
+<div data-role="page" id="accountRequestsConfigPage" class="page type-interior pluginConfigurationPage fullWidthContent">
+  <div data-role="content">
+    <div class="content-primary">
+      <p>Opening the Account Requests page&hellip;</p>
+      <p><a id="arLink" class="ar-open" href="/AccountRequests/Admin">Continue to Account Requests</a></p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var target = "/AccountRequests/Admin";
+      try { target = new URL("../AccountRequests/Admin", location.href).href; } catch (e) { }
+      location.replace(target);
+    })();
+  </script>
+</div>
+</body>
+</html>
